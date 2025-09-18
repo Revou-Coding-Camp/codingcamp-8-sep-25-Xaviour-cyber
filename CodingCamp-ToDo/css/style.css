@@ -1,0 +1,102 @@
+/* One CSS file for the whole project */
+:root{
+  --bg:#0b0f14;
+  --card:#121821;
+  --text:#e6edf3;
+  --muted:#9fb3c8;
+  --accent:#4aa3ff;
+  --accent-2:#50e3c2;
+  --danger:#ff647c;
+  --ok:#67ff86;
+  --border:#1f2730;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial;
+  color:var(--text);
+  background:linear-gradient(180deg,#0b0f14,#0f141b);
+}
+
+.container{width:min(900px,92%);margin:0 auto}
+header{padding:28px 0}
+h1{margin:0 0 6px 0;font-size:clamp(28px,4vw,36px)}
+.subtitle{margin:0;color:var(--muted)}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  margin:14px 0;
+}
+
+.field{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.field.grow{flex:1}
+label{font-weight:600}
+input,select,button{
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#0c1117;
+  color:var(--text);
+  outline:none;
+}
+input:focus,select:focus{border-color:var(--accent)}
+
+.btn{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border:none;
+  color:#081018;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .04s ease;
+}
+.btn:active{transform:translateY(1px)}
+
+.filters{display:flex;gap:12px;flex-wrap:wrap}
+
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border:1px solid var(--border);
+  background:#0e131a;
+  border-radius:12px;
+}
+.item.done .text{opacity:.6;text-decoration:line-through}
+.text{display:flex;flex-direction:column;gap:4px}
+.text b{font-size:16px}
+.badge{
+  font-size:12px;
+  padding:4px 8px;
+  border-radius:999px;
+  background:#0b0f14;
+  border:1px solid var(--border);
+  color:var(--muted);
+  width:max-content;
+}
+.badge.ok{border-color:#215f39;color:#93f2ab}
+.badge.overdue{border-color:#5b1b24;color:#ff9aab}
+.actions{display:flex;gap:8px}
+.icon-btn{
+  padding:8px 10px;
+  border-radius:10px;
+  background:#0c1117;
+  border:1px solid var(--border);
+  cursor:pointer;
+}
+.icon-btn.danger{border-color:#3a1c23;color:#ff98a8}
+.icon-btn.primary{border-color:#15314a;color:#7abdff}
+
+.error{color:#ff9aab;min-height:16px}
+.muted{color:var(--muted);text-align:center;margin:8px 0}
+
+.footer{padding:24px 0 40px 0;text-align:center;color:var(--muted)}
